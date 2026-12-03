@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+
+  # Builds the example app with every package, so SDK or adapter bumps that break
+  # the build (class clashes, API changes) fail here instead of in an app.
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "ndk;29.0.14206865" "cmake;3.22.1"
+      - run: bun install --frozen-lockfile
+      - run: ./gradlew :app:assembleDebug -PnitroUIAbis=x86_64
+        working-directory: example/android
+
+  ios:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: >
+          xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath .nitro/build
+          CODE_SIGNING_ALLOWED=NO build
+        working-directory: example

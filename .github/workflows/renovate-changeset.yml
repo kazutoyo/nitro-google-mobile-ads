@@ -1,0 +1,44 @@
+name: Renovate changeset
+
+# Renovate does not write changesets. This adds one to its PRs, bumping each changed
+# package by the update type Renovate labelled (bump:patch / bump:minor / bump:major).
+on:
+  pull_request:
+    types: [opened, synchronize, labeled]
+
+permissions:
+  contents: write
+
+jobs:
+  changeset:
+    if: startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Write changeset
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          file=".changeset/renovate-${{ github.event.pull_request.number }}.md"
+          [ -f "$file" ] && exit 0
+          bump=patch
+          case "$LABELS" in *bump:major*) bump=major;; *bump:minor*) bump=minor;; esac
+          packages=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- packages \
+            | cut -d/ -f2 | sort -u)
+          [ -z "$packages" ] && exit 0
+          {
+            echo '---'
+            for p in $packages; do echo "\"$(jq -r .name "packages/$p/package.json")\": $bump"; done
+            echo '---'
+            echo
+            echo "$TITLE"
+          } > "$file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$file"
+          git commit -m "chore: add changeset"
+          git push

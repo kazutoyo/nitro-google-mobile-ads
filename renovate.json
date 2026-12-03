@@ -1,0 +1,206 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "ignorePaths": [
+    "example/android/**",
+    "example/ios/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Ads SDKs and adapters live on Google Maven.",
+      "matchManagers": [
+        "gradle"
+      ],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://repo.maven.apache.org/maven2/"
+      ]
+    },
+    {
+      "description": "Label by update type; the changeset workflow turns the label into the bump.",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "addLabels": [
+        "bump:patch"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "addLabels": [
+        "bump:minor"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "bump:major"
+      ]
+    },
+    {
+      "description": "SDK and adapter patches and minors merge on green CI. Majors need a person.",
+      "matchPackageNames": [
+        "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk",
+        "googleads/swift-package-manager-google-mobile-ads",
+        "/^com\\.google\\.ads\\.mediation:/",
+        "/^googleads\\/googleads-mobile-ios-mediation-/",
+        "com.unity3d.ads:unity-ads"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "automerge": true
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:applovin",
+        "googleads/googleads-mobile-ios-mediation-applovin"
+      ],
+      "groupName": "applovin adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:bidmachine",
+        "googleads/googleads-mobile-ios-mediation-bidmachine"
+      ],
+      "groupName": "bidmachine adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:bigo",
+        "googleads/googleads-mobile-ios-mediation-bigo"
+      ],
+      "groupName": "bigo adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:chartboost",
+        "googleads/googleads-mobile-ios-mediation-chartboost"
+      ],
+      "groupName": "chartboost adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:fyber",
+        "googleads/googleads-mobile-ios-mediation-dtexchange"
+      ],
+      "groupName": "dt-exchange adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:imobile",
+        "googleads/googleads-mobile-ios-mediation-imobile"
+      ],
+      "groupName": "imobile adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:inmobi",
+        "googleads/googleads-mobile-ios-mediation-inmobi"
+      ],
+      "groupName": "inmobi adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:ironsource",
+        "googleads/googleads-mobile-ios-mediation-ironsource"
+      ],
+      "groupName": "ironsource adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:vungle",
+        "googleads/googleads-mobile-ios-mediation-liftoffmonetize"
+      ],
+      "groupName": "liftoff-monetize adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:line",
+        "googleads/googleads-mobile-ios-mediation-line"
+      ],
+      "groupName": "line adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:maio",
+        "googleads/googleads-mobile-ios-mediation-maio"
+      ],
+      "groupName": "maio adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:facebook",
+        "googleads/googleads-mobile-ios-mediation-meta"
+      ],
+      "groupName": "meta adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:mintegral",
+        "googleads/googleads-mobile-ios-mediation-mintegral"
+      ],
+      "groupName": "mintegral adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:moloco",
+        "googleads/googleads-mobile-ios-mediation-moloco"
+      ],
+      "groupName": "moloco adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:mytarget",
+        "googleads/googleads-mobile-ios-mediation-mytarget"
+      ],
+      "groupName": "mytarget adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:pangle",
+        "googleads/googleads-mobile-ios-mediation-pangle"
+      ],
+      "groupName": "pangle adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:pubmatic",
+        "googleads/googleads-mobile-ios-mediation-pubmatic"
+      ],
+      "groupName": "pubmatic adapters"
+    },
+    {
+      "matchPackageNames": [
+        "com.google.ads.mediation:unity",
+        "googleads/googleads-mobile-ios-mediation-unity",
+        "com.unity3d.ads:unity-ads"
+      ],
+      "groupName": "unity adapters"
+    },
+    {
+      "description": "These move together with NitroUI releases.",
+      "matchPackageNames": [
+        "nitro-core",
+        "nitrogen",
+        "/^nitro-ui-/"
+      ],
+      "groupName": "NitroUI"
+    },
+    {
+      "description": "Must equal the cronet-embedded version in nitro-ui-runtime; bump with NitroUI by hand.",
+      "matchPackageNames": [
+        "org.chromium.net:cronet-fallback"
+      ],
+      "enabled": false
+    }
+  ]
+}

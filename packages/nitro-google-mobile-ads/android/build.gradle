@@ -1,0 +1,9 @@
+dependencies {
+  implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0") {
+    // The SDK pulls the unified org.chromium.net:cronet, whose classes duplicate the
+    // cronet-embedded that NitroUI's runtime ships. Use NitroUI's Cronet instead.
+    exclude group: "org.chromium.net"
+  }
+  // The SDK needs JavaCronetProvider, which cronet-embedded lacks. Keep this at NitroUI's cronet-embedded version.
+  implementation("org.chromium.net:cronet-fallback:143.7445.0")
+}

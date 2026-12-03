@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.build/
+.swiftpm/
+*.tsbuildinfo
+example/.nitro/
+example/android/.gradle/
+example/android/.kotlin/
+example/android/local.properties
+example/android/**/build/
+example/android/**/.cxx/
+**/xcuserdata/
+packages/*/nitrogen/generated/
+example/android/app/debug.keystore

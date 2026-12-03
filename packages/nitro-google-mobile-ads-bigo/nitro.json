@@ -1,0 +1,8 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["googlemobileadsbigo"],
+  "apple": { "moduleName": "NitroGoogleMobileAdsBigo" },
+  "android": { "namespace": ["googlemobileadsbigo"], "cxxLibName": "NitroGoogleMobileAdsBigo" },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

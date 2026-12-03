@@ -1,0 +1,7 @@
+dependencies {
+  implementation("com.google.ads.mediation:mintegral:17.2.21.0") {
+    // The Next-Gen SDK (from nitro-google-mobile-ads) contains the classes adapters need.
+    exclude group: "com.google.android.gms", module: "play-services-ads"
+    exclude group: "com.google.android.gms", module: "play-services-ads-lite"
+  }
+}

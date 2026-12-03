@@ -1,0 +1,41 @@
+{
+  "name": "example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nitro-google-mobile-ads": "workspace:*",
+    "nitro-google-mobile-ads-applovin": "workspace:*",
+    "nitro-google-mobile-ads-bidmachine": "workspace:*",
+    "nitro-google-mobile-ads-bigo": "workspace:*",
+    "nitro-google-mobile-ads-chartboost": "workspace:*",
+    "nitro-google-mobile-ads-dt-exchange": "workspace:*",
+    "nitro-google-mobile-ads-imobile": "workspace:*",
+    "nitro-google-mobile-ads-inmobi": "workspace:*",
+    "nitro-google-mobile-ads-ironsource": "workspace:*",
+    "nitro-google-mobile-ads-liftoff-monetize": "workspace:*",
+    "nitro-google-mobile-ads-line": "workspace:*",
+    "nitro-google-mobile-ads-maio": "workspace:*",
+    "nitro-google-mobile-ads-meta": "workspace:*",
+    "nitro-google-mobile-ads-mintegral": "workspace:*",
+    "nitro-google-mobile-ads-moloco": "workspace:*",
+    "nitro-google-mobile-ads-mytarget": "workspace:*",
+    "nitro-google-mobile-ads-pangle": "workspace:*",
+    "nitro-google-mobile-ads-pubmatic": "workspace:*",
+    "nitro-google-mobile-ads-unity": "workspace:*",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

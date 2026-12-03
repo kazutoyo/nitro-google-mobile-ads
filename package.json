@@ -1,0 +1,16 @@
+{
+  "name": "nitro-google-mobile-ads-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "example"],
+  "scripts": {
+    "specs": "bun run --filter './packages/*' specs",
+    "typecheck": "bun run --filter '*' typecheck",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0"
+  }
+}

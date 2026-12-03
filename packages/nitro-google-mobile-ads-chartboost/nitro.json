@@ -1,0 +1,8 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["googlemobileadschartboost"],
+  "apple": { "moduleName": "NitroGoogleMobileAdsChartboost" },
+  "android": { "namespace": ["googlemobileadschartboost"], "cxxLibName": "NitroGoogleMobileAdsChartboost" },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

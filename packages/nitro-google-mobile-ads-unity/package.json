@@ -1,0 +1,44 @@
+{
+  "name": "nitro-google-mobile-ads-unity",
+  "version": "0.1.0",
+  "description": "Unity mediation adapter for nitro-google-mobile-ads",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "files": [
+    "src",
+    "Package.swift",
+    "ios",
+    "android",
+    "nitrogen/generated",
+    "nitro.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "specs": "bun run --bun nitrogen",
+    "prepack": "bun run specs"
+  },
+  "peerDependencies": {
+    "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-google-mobile-ads": "^0.1.0"
+  },
+  "devDependencies": {
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kazutoyo/nitro-google-mobile-ads.git",
+    "directory": "packages/nitro-google-mobile-ads-unity"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

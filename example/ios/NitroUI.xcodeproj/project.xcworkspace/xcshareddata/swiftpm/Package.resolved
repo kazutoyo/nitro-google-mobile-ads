@@ -1,0 +1,375 @@
+{
+  "originHash" : "b5b1f970fb760e60fb80566ee4710c9ee71461bd13a20c745767af533c2f434e",
+  "pins" : [
+    {
+      "identity" : "adsglobalpackage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/bytedance/AdsGlobalPackage.git",
+      "state" : {
+        "revision" : "00933901061651866d5c120ee8c5625a4228e9e9",
+        "version" : "8.4.0-release.9"
+      }
+    },
+    {
+      "identity" : "applovin-max-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git",
+      "state" : {
+        "revision" : "2e3247db5e93f46ec32adc0892f455cd460868d9",
+        "version" : "13.7.1"
+      }
+    },
+    {
+      "identity" : "bidmachine-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/bidmachine/BidMachine-SPM.git",
+      "state" : {
+        "revision" : "abe2bcd7034a47d727513a73a8234702aa24b57d",
+        "version" : "3.8.2"
+      }
+    },
+    {
+      "identity" : "bigoads-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/bigo-ads/BigoADS-Swift-Package.git",
+      "state" : {
+        "revision" : "0dd4926583741fffe04f0a06091fb423b83003d6",
+        "version" : "6.2.0"
+      }
+    },
+    {
+      "identity" : "chartboost-monetization-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ChartBoost/chartboost-monetization-ios-sdk.git",
+      "state" : {
+        "revision" : "d2a881de21d2ab31256709fb39732ae1713e0942",
+        "version" : "9.14.2"
+      }
+    },
+    {
+      "identity" : "dtexchangesdk-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/DigitalTurbine/DTExchangeSDK-iOS-SPM.git",
+      "state" : {
+        "revision" : "6d199a847aa9e694083962e793ba2ed05d25fa98",
+        "version" : "8.5.3"
+      }
+    },
+    {
+      "identity" : "fbaudiencenetwork",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/facebook/FBAudienceNetwork.git",
+      "state" : {
+        "revision" : "4a7051592f50bb276c7346d5751967cdbbd64ac6",
+        "version" : "6.22.1"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-applovin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-applovin.git",
+      "state" : {
+        "revision" : "e513a69dd6570cdd926f3c4922c2e539802df2e9",
+        "version" : "13.7.100"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-bidmachine",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-bidmachine.git",
+      "state" : {
+        "revision" : "d7466bf34f565ad1cfd18fbfb15073618eaf7392",
+        "version" : "3.8.200"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-bigo",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-bigo.git",
+      "state" : {
+        "revision" : "71b245dff6785773c4196eeb177c86e146a5d145",
+        "version" : "6.2.1"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-chartboost",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-chartboost.git",
+      "state" : {
+        "revision" : "b78bce499aafdbcad6eadd6acd22ebde2dd94863",
+        "version" : "9.14.200"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-dtexchange",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-dtexchange.git",
+      "state" : {
+        "revision" : "7580a20b34eb75f0014e0a773f1820b9ba16eae6",
+        "version" : "8.5.300"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-imobile",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-imobile.git",
+      "state" : {
+        "revision" : "7db8a26617f90b22ea873041a8c1e992ede5099c",
+        "version" : "2.3.408"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-inmobi",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-inmobi.git",
+      "state" : {
+        "revision" : "23665bf94bbba44b19a9072e3d1f4519b0e32cd2",
+        "version" : "11.5.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-ironsource",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-ironsource.git",
+      "state" : {
+        "revision" : "8d31028288d3d8d05cc861a42e7fc104620d943b",
+        "version" : "9.8.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-liftoffmonetize",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-liftoffmonetize.git",
+      "state" : {
+        "revision" : "1419a7037b2d18b0b49901edf19b08bdc9297bbf",
+        "version" : "7.8.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-line",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-line.git",
+      "state" : {
+        "revision" : "188ea24ef8a57da2a0e75e50b7ffdfeb5f570731",
+        "version" : "3.1.201"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-maio",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-maio.git",
+      "state" : {
+        "revision" : "48b1c60607f3655b297f4c5463bf5899a46abe21",
+        "version" : "2.2.300"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-meta",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-meta.git",
+      "state" : {
+        "revision" : "1b27e078d5bbce9ee28ab102af6a113b2e95942d",
+        "version" : "6.22.100"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-mintegral",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-mintegral.git",
+      "state" : {
+        "revision" : "948e215f89de2d0984c2176eef6d691bab438358",
+        "version" : "8.1.900"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-moloco",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-moloco.git",
+      "state" : {
+        "revision" : "8860eaac143a22b9bc24b4d4040ce91b4421c8d2",
+        "version" : "4.13.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-mytarget",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-mytarget.git",
+      "state" : {
+        "revision" : "899b872e92c464b4c9fe0a2b6e47b1f0acc2e9be",
+        "version" : "5.49.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-pangle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-pangle.git",
+      "state" : {
+        "revision" : "bf73c2ddfe605454fc289bd3b35eca89fd91eba8",
+        "version" : "8.4.900"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-pubmatic",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-pubmatic.git",
+      "state" : {
+        "revision" : "e5c0d7042717acfb98f275fad0c8c91924882ca2",
+        "version" : "5.6.0"
+      }
+    },
+    {
+      "identity" : "googleads-mobile-ios-mediation-unity",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-unity.git",
+      "state" : {
+        "revision" : "85ed786e866d6de9cdb30c9059c36d77bcb76af4",
+        "version" : "4.22.0"
+      }
+    },
+    {
+      "identity" : "inmobisdk-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/InMobi/InMobiSDK-Swift-Package.git",
+      "state" : {
+        "revision" : "5f05204ee19eb85625727cba50f47d9bd48f376e",
+        "version" : "11.5.0"
+      }
+    },
+    {
+      "identity" : "maiosdk-v2-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/imobile/MaioSDK-v2-iOS.git",
+      "state" : {
+        "revision" : "9b7f6dd4ab9ff3e539dbf9f7c9ec74b1343f5628",
+        "version" : "2.2.3"
+      }
+    },
+    {
+      "identity" : "mintegraladsdk-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Mintegral-official/MintegralAdSDK-Swift-Package.git",
+      "state" : {
+        "revision" : "854da268cce5032d4f0124ab3b266a060b721e8f",
+        "version" : "8.1.9"
+      }
+    },
+    {
+      "identity" : "moloco-sdk-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/moloco/moloco-sdk-ios-spm.git",
+      "state" : {
+        "revision" : "6fd57526b62195d851ee8f2ffcc32da03ec888b4",
+        "version" : "4.13.0"
+      }
+    },
+    {
+      "identity" : "mytarget-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/myTargetSDK/mytarget-ios-spm.git",
+      "state" : {
+        "revision" : "b32a5518f56ab254f35165390ddaa31326208990",
+        "version" : "5.49.0"
+      }
+    },
+    {
+      "identity" : "mytracker-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/myTrackerSDK/mytracker-ios-spm.git",
+      "state" : {
+        "revision" : "bbd0468cfa1a3b93aeab8f8304ece39141e1aeba",
+        "version" : "3.4.2"
+      }
+    },
+    {
+      "identity" : "omsdk-appodeal-ios-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/bidmachine/OMSDK-Appodeal-iOS-Package",
+      "state" : {
+        "revision" : "4bf273b11b7e54055272330ee2a2329b0f1d19e9",
+        "version" : "1.6.3"
+      }
+    },
+    {
+      "identity" : "openwrapsdk-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/PubMatic/OpenWrapSDK-Swift-Package.git",
+      "state" : {
+        "revision" : "ba89e7aa5f2f0eab26c1b3c00de8467a1a2bd6da",
+        "version" : "5.6.0"
+      }
+    },
+    {
+      "identity" : "simdutf-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/margelo/simdutf-swift.git",
+      "state" : {
+        "revision" : "61f496fcdd7f53f713474affae2a13503f318833",
+        "version" : "1.1.0"
+      }
+    },
+    {
+      "identity" : "swift-package-manager-fivead",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ly-ads-network/swift-package-manager-fivead.git",
+      "state" : {
+        "revision" : "dcc48c1c65651776441d864b0cc1b4baa9897ade",
+        "version" : "3.1.2"
+      }
+    },
+    {
+      "identity" : "swift-package-manager-google-mobile-ads",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/swift-package-manager-google-mobile-ads.git",
+      "state" : {
+        "revision" : "1e305d74a0edcc8d74f7f2cae7a267e36d722ca2",
+        "version" : "13.13.0"
+      }
+    },
+    {
+      "identity" : "swift-package-manager-google-user-messaging-platform",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git",
+      "state" : {
+        "revision" : "13b248eaa73b7826f0efb1bcf455e251d65ecb1b",
+        "version" : "3.1.0"
+      }
+    },
+    {
+      "identity" : "unity-ad-quality-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ironsource-mobile/Unity-Ad-Quality-Swift-Package",
+      "state" : {
+        "revision" : "0300efe4c5d633f0496a4dd772e9cdbb0130847c",
+        "version" : "9.12.1"
+      }
+    },
+    {
+      "identity" : "unity-ads-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Unity-Technologies/Unity-Ads-Swift-Package.git",
+      "state" : {
+        "revision" : "0e6a0bb207582a954de5d076a20c28d9d5d0686f",
+        "version" : "4.22.0"
+      }
+    },
+    {
+      "identity" : "unity-mediation-iads-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ironsource-mobile/Unity-Mediation-iAds-Swift-Package.git",
+      "state" : {
+        "revision" : "c5dc798c3db4ee94f2c0c69fe6777be20ed795b5",
+        "version" : "9.8.0"
+      }
+    },
+    {
+      "identity" : "vungleadssdk-swiftpackagemanager",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Vungle/VungleAdsSDK-SwiftPackageManager.git",
+      "state" : {
+        "revision" : "12cc48e6d8145948a61cbc43dc9ea8fac6faf458",
+        "version" : "7.8.0"
+      }
+    }
+  ],
+  "version" : 3
+}
