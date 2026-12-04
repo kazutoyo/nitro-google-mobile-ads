@@ -13,6 +13,12 @@ import { NativeAd } from 'nitro-google-mobile-ads'
 <NativeAd adUnitId={nativeAdUnitId} onAdFailedToLoad={console.warn} />
 ```
 
+## Example app
+
+Open the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example) and wait for **Native ad loaded**. The native ad appears below the format buttons, above the anchored banner.
+
+![iOS Example with the native test ad below the format buttons](./images/banner-native.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |

@@ -13,6 +13,12 @@ await ad.load()
 await ad.show()
 ```
 
+## Example app
+
+In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), open **Ad Inspector and overlay tests**, then tap **Show picture-in-picture**. Use **Hide overlay** to dismiss it from the app.
+
+![Google picture-in-picture test ad floating over the iOS Example controls](./images/picture-in-picture.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |

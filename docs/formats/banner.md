@@ -17,6 +17,12 @@ import { BannerAd } from 'nitro-google-mobile-ads'
 
 It accepts the standard view props, such as `layout` and `style`. Changing `adUnitId` or `width` loads a new ad.
 
+## Example app
+
+Open the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example) and wait for the ad to load. The anchored adaptive banner appears along the bottom edge.
+
+![iOS Example with the AdMob adaptive banner anchored at the bottom of the screen](./images/banner-native.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |

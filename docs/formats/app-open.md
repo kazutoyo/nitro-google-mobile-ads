@@ -15,6 +15,12 @@ await ad.load()
 if (ad.isLoaded) await ad.show()
 ```
 
+## Example app
+
+In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), tap **Show app open** to preview the full-screen ad that an app can present during startup or foregrounding.
+
+![Google app open test ad covering the iOS Example screen](./images/app-open.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |

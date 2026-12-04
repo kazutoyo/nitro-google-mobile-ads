@@ -16,6 +16,12 @@ if (reward) grant(reward.type, reward.amount)
 
 `load()` and `show()` reject with the SDK's error message. `show()` throws if the ad has not loaded; check `ad.isLoaded`.
 
+## Example app
+
+In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), tap **Show rewarded**. Watch the test ad until the reward confirmation appears, then close it to see the earned reward in the app.
+
+![Google rewarded test ad showing the reward confirmation on iOS](./images/rewarded-earned.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |

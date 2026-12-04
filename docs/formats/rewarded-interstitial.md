@@ -6,6 +6,14 @@ slug: formats/rewarded-interstitial
 `RewardedInterstitialAd` has the same load, show and reward API as `RewardedAd`.
 Explain the reward and offer a way to skip before calling `show()`.
 
+## Example app
+
+In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), tap **Show rewarded interstitial**, then **Watch ad** on the reward prompt. **Skip** returns to the format list.
+
+| Reward prompt | Full-screen test ad |
+| --- | --- |
+| ![iOS Example reward prompt with Watch ad and Skip buttons](./images/rewarded-interstitial-prompt.webp) | ![Google rewarded interstitial test ad after watching it on iOS](./images/rewarded-interstitial.webp) |
+
 ## Test ad units
 
 | Format | iOS | Android |

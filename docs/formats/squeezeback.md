@@ -13,6 +13,12 @@ await ad.load()
 await ad.show()
 ```
 
+## Example app
+
+In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), open **Ad Inspector and overlay tests**, then tap **Show squeezeback**. Use **Hide overlay** to dismiss it from the app.
+
+![Google squeezeback test ad above the resized iOS Example screen](./images/squeezeback.webp)
+
 ## Test ad units
 
 | Format | iOS | Android |
