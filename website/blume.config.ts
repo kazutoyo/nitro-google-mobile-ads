@@ -12,6 +12,7 @@ export default defineConfig({
     ],
   },
   navigation: {
+    actions: [{ label: 'GitHub', href: 'https://github.com/kazutoyo/nitro-google-mobile-ads' }],
     sidebar: [
       '/',
       '/getting-started',
