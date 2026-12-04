@@ -1,5 +1,12 @@
 # nitro-google-mobile-ads-pangle
 
+## 1.0.0
+
+### Patch Changes
+
+- Updated dependencies [7f6611a]
+  - nitro-google-mobile-ads@0.2.0
+
 ## 0.1.0
 
 - Android adapter `com.google.ads.mediation:pangle:8.4.0.5.0`.
