@@ -28,6 +28,5 @@ import { RewardedInterstitialAd } from 'nitro-google-mobile-ads'
 const ad = new RewardedInterstitialAd(adUnitId)
 await ad.load()
 // After the user has seen the reward description and had a chance to skip:
-const reward = await ad.show()
-if (reward) grant(reward.type, reward.amount)
+await ad.show(reward => grant(reward.type, reward.amount))
 ```

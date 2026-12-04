@@ -45,7 +45,7 @@ function Button({ title, onPress }: { title: string; onPress: () => void }) {
   )
 }
 
-type FullScreenAd = AppOpenAd | InterstitialAd | RewardedAd | RewardedInterstitialAd
+type FullScreenAd = { load(): Promise<void> }
 
 export function App() {
   const [adapters, setAdapters] = useState<Record<string, string | undefined>>()
@@ -67,14 +67,18 @@ export function App() {
     }, (e: Error) => setStatus(`Init failed: ${e.message}`))
   }, [])
 
-  async function show(ad: FullScreenAd, title: string, rewards = false) {
+  async function show<T extends FullScreenAd>(ad: T, title: string, present: (ad: T, onReward: (reward: EarnedReward) => void) => Promise<void>) {
     if (busy.current) return
     busy.current = true
     setStatus(`Loading ${title}…`)
     try {
       await ad.load()
-      const reward: EarnedReward | void = await ad.show()
-      setStatus(reward ? `Earned ${reward.amount} ${reward.type}` : rewards ? 'No reward' : `${title} closed`)
+      let earned = false
+      await present(ad, (reward) => {
+        earned = true
+        setStatus(`Earned ${reward.amount} ${reward.type}`)
+      })
+      if (!earned) setStatus(`${title} closed`)
     } catch (error) {
       setStatus(`${title} failed: ${(error as Error).message}`)
     } finally {
@@ -143,16 +147,16 @@ export function App() {
               <Text>Watch this test ad to earn its reward?</Text>
               <Button title="Watch ad" onPress={() => {
                 setRewardOffer(false)
-                void show(new RewardedInterstitialAd(testUnit('rewardedInterstitial')), 'Rewarded interstitial', true)
+                void show(new RewardedInterstitialAd(testUnit('rewardedInterstitial')), 'Rewarded interstitial', (ad, onReward) => ad.show(onReward))
               }} />
               <Button title="Skip" onPress={() => setRewardOffer(false)} />
             </>
           ) : (
             <>
               <Button title="Ad Inspector and overlay tests" onPress={() => setOverlayTests(true)} />
-              <Button title="Show interstitial" onPress={() => void show(new InterstitialAd(testUnit('interstitial')), 'Interstitial')} />
-              <Button title="Show rewarded" onPress={() => void show(new RewardedAd(testUnit('rewarded')), 'Rewarded', true)} />
-              <Button title="Show app open" onPress={() => void show(new AppOpenAd(testUnit('appOpen')), 'App open')} />
+              <Button title="Show interstitial" onPress={() => void show(new InterstitialAd(testUnit('interstitial')), 'Interstitial', ad => ad.show())} />
+              <Button title="Show rewarded" onPress={() => void show(new RewardedAd(testUnit('rewarded')), 'Rewarded', (ad, onReward) => ad.show(onReward))} />
+              <Button title="Show app open" onPress={() => void show(new AppOpenAd(testUnit('appOpen')), 'App open', ad => ad.show())} />
               <Button title="Show rewarded interstitial" onPress={() => setRewardOffer(true)} />
             </>
           )}

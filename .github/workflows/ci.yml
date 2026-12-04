@@ -2,8 +2,21 @@ name: CI
 
 on:
   pull_request:
+    paths: &build_paths
+      - '**/package.json'
+      - 'bun.lock'
+      - 'packages/**'
+      - '!packages/**/*.md'
+      - 'example/**'
+      - 'tests/**'
+      - 'e2e.config.ts'
+      - 'tsconfig.json'
+      - 'scripts/prepare-packed-example.mjs'
+      - '.github/workflows/ci.yml'
   push:
     branches: [main]
+    paths: *build_paths
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -13,36 +26,51 @@ jobs:
   typecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
 
-  # Builds the example app with every package, so SDK or adapter bumps that break
-  # the build (class clashes, API changes) fail here instead of in an app.
+  # Both native builds use the publishable tarballs in a fresh consumer app.
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-36" "ndk;29.0.14206865" "cmake;3.22.1"
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node scripts/prepare-packed-example.mjs "$RUNNER_TEMP/ads-consumer"
+      - run: bun install --ignore-scripts && bun run postinstall && bun run typecheck
+        working-directory: ${{ runner.temp }}/ads-consumer/example
       - run: ./gradlew :app:assembleDebug -PnitroUIAbis=x86_64
-        working-directory: example/android
+        working-directory: ${{ runner.temp }}/ads-consumer/example/android
 
   ios:
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: >
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test reward and dismissal ordering
+        run: |
+          swiftc packages/nitro-google-mobile-ads/ios/RewardedEvents.swift tests/native/RewardedEventsTest.swift -o "$RUNNER_TEMP/rewarded-events-test"
+          "$RUNNER_TEMP/rewarded-events-test"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node scripts/prepare-packed-example.mjs "$RUNNER_TEMP/ads-consumer"
+      - run: bun install --ignore-scripts && bun run postinstall && bun run typecheck
+        working-directory: ${{ runner.temp }}/ads-consumer/example
+      - run: >-
           xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug
           -destination 'generic/platform=iOS Simulator' -derivedDataPath .nitro/build
-          CODE_SIGNING_ALLOWED=NO build
-        working-directory: example
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+        working-directory: ${{ runner.temp }}/ads-consumer/example

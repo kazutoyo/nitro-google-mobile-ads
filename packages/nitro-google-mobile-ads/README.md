@@ -15,6 +15,8 @@ iOS uses the Google Mobile Ads SDK 13.13 or later in the 13.x series through Swi
 bun add nitro-google-mobile-ads
 ```
 
+Use the same standard Bun install layout as the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example). The iOS Swift packages resolve Nitro dependencies from sibling directories.
+
 The NitroUI CLI finds the module because it is an app dependency with a `nitro.json`. Run `bun run nitro-ui prepare` if you skipped `postinstall`, then rebuild the native app.
 
 Add your AdMob app ID to both native projects.

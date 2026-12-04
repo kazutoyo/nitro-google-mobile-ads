@@ -17,6 +17,6 @@ export declare class RewardedAd extends HybridObject {
   readonly isLoaded: boolean
   /** Loads the ad. Rejects with the SDK's error message. */
   load(): Promise<void>
-  /** Shows the loaded ad. Resolves on dismissal with the earned reward, or `undefined` if the user closed it early. */
-  show(): Promise<EarnedReward | undefined>
+  /** Resolves on dismissal. Grant the reward in onReward, which can run after dismissal. */
+  show(onReward: (reward: EarnedReward) => void): Promise<void>
 }

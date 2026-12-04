@@ -26,18 +26,18 @@ final class HybridRewardedInterstitialAd: HybridRewardedInterstitialAdSpec {
     return promise
   }
 
-  func show() throws -> any Promise<EarnedReward?> {
+  func show(onReward: any Callback<EarnedReward, Void>) throws -> any Promise<Void> {
     guard let ad else { throw RuntimeError("Load the ad before showing it.") }
     self.ad = nil
-    let promise = RewardPromise.pending()
-    var earned: EarnedReward?
-    presenter.present(ad, show: { controller in
-      ad.present(from: controller) {
-        earned = EarnedReward(type: ad.adReward.type, amount: ad.adReward.amount.doubleValue)
-      }
-    }) { error in
-      if let error { promise.reject(error: error) } else { promise.resolve(result: earned) }
+    let promise = Promise_void.pending()
+    let events = RewardedEvents<EarnedReward>(onReward: { onReward.callAndForget($0) }) { error in
+      if let error { promise.reject(error: error) } else { promise.resolve() }
     }
+    presenter.present(ad, show: { controller in
+      ad.present(from: controller) { [reward = ad.adReward] in
+        events.earned(EarnedReward(type: reward.type, amount: reward.amount.doubleValue))
+      }
+    }, onClose: events.closed)
     return promise
   }
 }

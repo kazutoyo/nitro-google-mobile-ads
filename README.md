@@ -9,7 +9,7 @@ Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com).
 | [`nitro-google-mobile-ads`](packages/nitro-google-mobile-ads) | Banner, interstitial, rewarded, rewarded interstitial, app open, native, picture-in-picture and squeezeback ads |
 | [18 optional mediation packages](packages/nitro-google-mobile-ads/MEDIATION.md) | One independently versioned package per ad network |
 
-[`example/`](example) is a NitroUI app that uses every package. CI builds it for iOS and Android.
+[`example/`](example) is a NitroUI app that uses every package. CI builds a fresh copy from npm tarballs for iOS and Android.
 
 ## Develop
 
@@ -73,8 +73,8 @@ The CHANGELOG of each package names the SDK and adapter versions it ships.
 
 - **Renovate** opens PRs for the GMA SDKs and the mediation adapters. It groups each network’s Android and iOS adapter updates and labels the update type.
 - **Renovate changeset** (workflow) adds a changeset to Renovate PRs with the bump from that label.
-- **CI** typechecks and builds the example app for both platforms. Renovate merges patch and minor SDK updates once CI passes; majors wait for a review.
-- **Release** opens a "Version packages" PR from pending changesets and publishes to npm when it merges.
+- **CI** typechecks and builds the example app from npm tarballs on both platforms. Documentation-only changes use the Pages workflow. Renovate merges patch and minor SDK updates once CI passes. Majors wait for review.
+- **Release** publishes versioned packages to npm when a maintainer dispatches the workflow on `main`.
 
 Some versions move only with NitroUI:
 
@@ -93,11 +93,10 @@ can read from the linked SDKs. For a full initialization check, configure the
 ad sources on an AdMob app you control and use its app and ad unit IDs with a
 registered test device. The included Google demo credentials are for format tests.
 
-## Setup
+## Publish a release
 
-Set these up on GitHub once:
+1. Run `bun install --frozen-lockfile`, then `bun run changeset status` to review the version plan. On a version branch, run `bun run version`, refresh the workspace lockfile with `bun install --lockfile-only --ignore-scripts`, and open a version PR. Merge it after CI passes.
+2. For a package name's first release, check out that version on `main`, sign in to npm as a maintainer, and run `bun run release` locally with npm 11.5.1 or later. Push the version tags with `git push --tags`. Changesets skips versions already on npm, so rerun the command if part of the first release succeeds.
+3. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each published package with `kazutoyo/nitro-google-mobile-ads` and `release.yml`. For subsequent releases, run **Release** from Actions after the version PR is merged and CI is green.
 
-- Install the Renovate app on the repository.
-- Configure npm trusted publishing for the core and each adapter package, with this repository and `release.yml`.
-- Allow GitHub Actions to create pull requests.
-- Turn on auto-merge for the repository.
+For automated SDK updates, install the Renovate app and allow auto-merge on the repository.

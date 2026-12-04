@@ -76,7 +76,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-bidmachine": {
@@ -89,7 +89,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-bigo": {
@@ -102,7 +102,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-chartboost": {
@@ -115,7 +115,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-dt-exchange": {
@@ -128,7 +128,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-imobile": {
@@ -141,7 +141,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-inmobi": {
@@ -154,7 +154,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-ironsource": {
@@ -167,7 +167,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-liftoff-monetize": {
@@ -180,7 +180,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-line": {
@@ -193,7 +193,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-maio": {
@@ -206,7 +206,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-meta": {
@@ -219,7 +219,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-mintegral": {
@@ -232,7 +232,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-moloco": {
@@ -245,7 +245,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-mytarget": {
@@ -258,7 +258,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-pangle": {
@@ -271,7 +271,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-pubmatic": {
@@ -284,7 +284,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
     "packages/nitro-google-mobile-ads-unity": {
@@ -297,7 +297,7 @@
       },
       "peerDependencies": {
         "nitro-core": ">=1.0.0-alpha.nightly.137.gd4793c40b8b8",
-        "nitro-google-mobile-ads": "^0.1.0",
+        "nitro-google-mobile-ads": "^0.1.0 || ^0.2.0",
       },
     },
   },

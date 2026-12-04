@@ -1,31 +1,31 @@
 name: Release
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency: release
 
 permissions:
   contents: write
-  pull-requests: write
-  id-token: write # npm trusted publishing
+  id-token: write
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: bun install --frozen-lockfile
-      # Opens a "Version packages" PR from pending changesets; publishes once that PR merges.
-      - uses: changesets/action@v1
-        with:
-          version: bun run version
-          publish: bun run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check for pending changesets
+        run: |
+          if find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | grep -q .; then
+            echo "Merge the version PR before publishing."
+            exit 1
+          fi
+      - run: bun run release
+      - run: git push --tags
