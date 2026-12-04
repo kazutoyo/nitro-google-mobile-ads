@@ -1,4 +1,9 @@
-# nitro-google-mobile-ads
+---
+title: Getting started
+slug: getting-started
+sidebar:
+  order: 1
+---
 
 Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com) apps: anchored adaptive banners, interstitial, rewarded, rewarded interstitial, app open, native, picture-in-picture and squeezeback ads.
 

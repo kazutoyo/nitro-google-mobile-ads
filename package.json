@@ -12,7 +12,10 @@
     "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish",
-    "test:e2e": "e2e run"
+    "test:e2e": "e2e run",
+    "docs:dev": "cd website && bun run dev",
+    "docs:build": "cd website && bun run build",
+    "docs:check": "cd website && bun run check"
   },
   "devDependencies": {
     "@ai-sdk/openai": "^4.0.129",

@@ -23,3 +23,8 @@ example/android/app/debug.keystore
 .e2e/ctrf.json
 .e2e/logs/
 .e2e/videos/
+
+# Blume documentation
+/website/.blume/
+/website/.astro/
+/website/dist/

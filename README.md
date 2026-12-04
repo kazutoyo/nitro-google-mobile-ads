@@ -2,6 +2,8 @@
 
 Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com).
 
+[Documentation](https://kazutoyo.github.io/nitro-google-mobile-ads/)
+
 | Package | Contents |
 |---|---|
 | [`nitro-google-mobile-ads`](packages/nitro-google-mobile-ads) | Banner, interstitial, rewarded, rewarded interstitial, app open, native, picture-in-picture and squeezeback ads |
@@ -18,6 +20,10 @@ cd example && bun run start
 ```
 
 Edit specs in `packages/*/src/**/*.nitro.ts`. `nitro-ui prepare` regenerates the bindings, and `prepack` generates them for publishing, so `nitrogen/generated` is not committed.
+
+## Documentation
+
+Install the docs dependencies with `(cd website && bun install)`. Run `bun run docs:dev` to edit the site locally. Use `bun run docs:check` to check links and `bun run docs:build` to create the static site. The Pages workflow publishes documentation changes from `main`.
 
 ## Mobile E2E
 

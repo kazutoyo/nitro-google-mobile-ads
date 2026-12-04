@@ -1,4 +1,9 @@
-# AdMob mediation
+---
+title: AdMob mediation
+slug: mediation
+sidebar:
+  order: 2
+---
 
 The library supports selecting individual third-party adapters from Google’s
 [Android Next-Gen](https://developers.google.com/admob/android/next-gen/mediation/choose-networks)
@@ -8,24 +13,24 @@ Google’s “SDK-less” section are configured in AdMob and require no app dep
 
 | Network | Package | Android guide | iOS guide |
 | --- | --- | --- | --- |
-| AppLovin | [`nitro-google-mobile-ads-applovin`](../nitro-google-mobile-ads-applovin) | [Android](https://developers.google.com/admob/android/next-gen/mediation/applovin) | [iOS](https://developers.google.com/admob/ios/mediation/applovin) |
-| BidMachine | [`nitro-google-mobile-ads-bidmachine`](../nitro-google-mobile-ads-bidmachine) | [Android](https://developers.google.com/admob/android/next-gen/mediation/bidmachine) | [iOS](https://developers.google.com/admob/ios/mediation/bidmachine) |
-| BIGO Ads SDK | [`nitro-google-mobile-ads-bigo`](../nitro-google-mobile-ads-bigo) | [Android](https://developers.google.com/admob/android/next-gen/mediation/bigo) | [iOS](https://developers.google.com/admob/ios/mediation/bigo) |
-| Chartboost | [`nitro-google-mobile-ads-chartboost`](../nitro-google-mobile-ads-chartboost) | [Android](https://developers.google.com/admob/android/next-gen/mediation/chartboost) | [iOS](https://developers.google.com/admob/ios/mediation/chartboost) |
-| DT Exchange | [`nitro-google-mobile-ads-dt-exchange`](../nitro-google-mobile-ads-dt-exchange) | [Android](https://developers.google.com/admob/android/next-gen/mediation/dt-exchange) | [iOS](https://developers.google.com/admob/ios/mediation/dt-exchange) |
-| i-mobile | [`nitro-google-mobile-ads-imobile`](../nitro-google-mobile-ads-imobile) | [Android](https://developers.google.com/admob/android/next-gen/mediation/imobile) | [iOS](https://developers.google.com/admob/ios/mediation/imobile) |
-| InMobi | [`nitro-google-mobile-ads-inmobi`](../nitro-google-mobile-ads-inmobi) | [Android](https://developers.google.com/admob/android/next-gen/mediation/inmobi) | [iOS](https://developers.google.com/admob/ios/mediation/inmobi) |
-| ironSource Ads | [`nitro-google-mobile-ads-ironsource`](../nitro-google-mobile-ads-ironsource) | [Android](https://developers.google.com/admob/android/next-gen/mediation/ironsource) | [iOS](https://developers.google.com/admob/ios/mediation/ironsource) |
-| Liftoff Monetize | [`nitro-google-mobile-ads-liftoff-monetize`](../nitro-google-mobile-ads-liftoff-monetize) | [Android](https://developers.google.com/admob/android/next-gen/mediation/liftoff-monetize) | [iOS](https://developers.google.com/admob/ios/mediation/liftoff-monetize) |
-| LY Ads Network | [`nitro-google-mobile-ads-line`](../nitro-google-mobile-ads-line) | [Android](https://developers.google.com/admob/android/next-gen/mediation/line) | [iOS](https://developers.google.com/admob/ios/mediation/line) |
-| maio | [`nitro-google-mobile-ads-maio`](../nitro-google-mobile-ads-maio) | [Android](https://developers.google.com/admob/android/next-gen/mediation/maio) | [iOS](https://developers.google.com/admob/ios/mediation/maio) |
-| Meta Audience Network | [`nitro-google-mobile-ads-meta`](../nitro-google-mobile-ads-meta) | [Android](https://developers.google.com/admob/android/next-gen/mediation/meta) | [iOS](https://developers.google.com/admob/ios/mediation/meta) |
-| Mintegral | [`nitro-google-mobile-ads-mintegral`](../nitro-google-mobile-ads-mintegral) | [Android](https://developers.google.com/admob/android/next-gen/mediation/mintegral) | [iOS](https://developers.google.com/admob/ios/mediation/mintegral) |
-| Moloco | [`nitro-google-mobile-ads-moloco`](../nitro-google-mobile-ads-moloco) | [Android](https://developers.google.com/admob/android/next-gen/mediation/moloco) | [iOS](https://developers.google.com/admob/ios/mediation/moloco) |
-| myTarget | [`nitro-google-mobile-ads-mytarget`](../nitro-google-mobile-ads-mytarget) | [Android](https://developers.google.com/admob/android/next-gen/mediation/mytarget) | [iOS](https://developers.google.com/admob/ios/mediation/mytarget) |
-| Pangle | [`nitro-google-mobile-ads-pangle`](../nitro-google-mobile-ads-pangle) | [Android](https://developers.google.com/admob/android/next-gen/mediation/pangle) | [iOS](https://developers.google.com/admob/ios/mediation/pangle) |
-| PubMatic OpenWrap | [`nitro-google-mobile-ads-pubmatic`](../nitro-google-mobile-ads-pubmatic) | [Android](https://developers.google.com/admob/android/next-gen/mediation/pubmatic) | [iOS](https://developers.google.com/admob/ios/mediation/pubmatic) |
-| Unity Ads | [`nitro-google-mobile-ads-unity`](../nitro-google-mobile-ads-unity) | [Android](https://developers.google.com/admob/android/next-gen/mediation/unity) | [iOS](https://developers.google.com/admob/ios/mediation/unity) |
+| AppLovin | [`nitro-google-mobile-ads-applovin`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-applovin) | [Android](https://developers.google.com/admob/android/next-gen/mediation/applovin) | [iOS](https://developers.google.com/admob/ios/mediation/applovin) |
+| BidMachine | [`nitro-google-mobile-ads-bidmachine`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-bidmachine) | [Android](https://developers.google.com/admob/android/next-gen/mediation/bidmachine) | [iOS](https://developers.google.com/admob/ios/mediation/bidmachine) |
+| BIGO Ads SDK | [`nitro-google-mobile-ads-bigo`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-bigo) | [Android](https://developers.google.com/admob/android/next-gen/mediation/bigo) | [iOS](https://developers.google.com/admob/ios/mediation/bigo) |
+| Chartboost | [`nitro-google-mobile-ads-chartboost`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-chartboost) | [Android](https://developers.google.com/admob/android/next-gen/mediation/chartboost) | [iOS](https://developers.google.com/admob/ios/mediation/chartboost) |
+| DT Exchange | [`nitro-google-mobile-ads-dt-exchange`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-dt-exchange) | [Android](https://developers.google.com/admob/android/next-gen/mediation/dt-exchange) | [iOS](https://developers.google.com/admob/ios/mediation/dt-exchange) |
+| i-mobile | [`nitro-google-mobile-ads-imobile`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-imobile) | [Android](https://developers.google.com/admob/android/next-gen/mediation/imobile) | [iOS](https://developers.google.com/admob/ios/mediation/imobile) |
+| InMobi | [`nitro-google-mobile-ads-inmobi`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-inmobi) | [Android](https://developers.google.com/admob/android/next-gen/mediation/inmobi) | [iOS](https://developers.google.com/admob/ios/mediation/inmobi) |
+| ironSource Ads | [`nitro-google-mobile-ads-ironsource`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-ironsource) | [Android](https://developers.google.com/admob/android/next-gen/mediation/ironsource) | [iOS](https://developers.google.com/admob/ios/mediation/ironsource) |
+| Liftoff Monetize | [`nitro-google-mobile-ads-liftoff-monetize`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-liftoff-monetize) | [Android](https://developers.google.com/admob/android/next-gen/mediation/liftoff-monetize) | [iOS](https://developers.google.com/admob/ios/mediation/liftoff-monetize) |
+| LY Ads Network | [`nitro-google-mobile-ads-line`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-line) | [Android](https://developers.google.com/admob/android/next-gen/mediation/line) | [iOS](https://developers.google.com/admob/ios/mediation/line) |
+| maio | [`nitro-google-mobile-ads-maio`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-maio) | [Android](https://developers.google.com/admob/android/next-gen/mediation/maio) | [iOS](https://developers.google.com/admob/ios/mediation/maio) |
+| Meta Audience Network | [`nitro-google-mobile-ads-meta`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-meta) | [Android](https://developers.google.com/admob/android/next-gen/mediation/meta) | [iOS](https://developers.google.com/admob/ios/mediation/meta) |
+| Mintegral | [`nitro-google-mobile-ads-mintegral`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-mintegral) | [Android](https://developers.google.com/admob/android/next-gen/mediation/mintegral) | [iOS](https://developers.google.com/admob/ios/mediation/mintegral) |
+| Moloco | [`nitro-google-mobile-ads-moloco`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-moloco) | [Android](https://developers.google.com/admob/android/next-gen/mediation/moloco) | [iOS](https://developers.google.com/admob/ios/mediation/moloco) |
+| myTarget | [`nitro-google-mobile-ads-mytarget`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-mytarget) | [Android](https://developers.google.com/admob/android/next-gen/mediation/mytarget) | [iOS](https://developers.google.com/admob/ios/mediation/mytarget) |
+| Pangle | [`nitro-google-mobile-ads-pangle`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-pangle) | [Android](https://developers.google.com/admob/android/next-gen/mediation/pangle) | [iOS](https://developers.google.com/admob/ios/mediation/pangle) |
+| PubMatic OpenWrap | [`nitro-google-mobile-ads-pubmatic`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-pubmatic) | [Android](https://developers.google.com/admob/android/next-gen/mediation/pubmatic) | [iOS](https://developers.google.com/admob/ios/mediation/pubmatic) |
+| Unity Ads | [`nitro-google-mobile-ads-unity`](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/packages/nitro-google-mobile-ads-unity) | [Android](https://developers.google.com/admob/android/next-gen/mediation/unity) | [iOS](https://developers.google.com/admob/ios/mediation/unity) |
 
 ## Install
 
@@ -43,7 +48,7 @@ Rebuild the app after selecting a network or changing an adapter version.
 
 Use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories`.
 Add the following repositories there when using the corresponding networks.
-The [example settings](../../example/android/settings.gradle.kts) show how to scope
+The [example settings](https://github.com/kazutoyo/nitro-google-mobile-ads/blob/main/example/android/settings.gradle.kts) show how to scope
 each repository to the networks that use it.
 
 | Network | Additional Maven repository |
