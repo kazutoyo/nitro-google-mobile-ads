@@ -9,11 +9,13 @@ export interface BannerAdSize {
   height: number
 }
 
-/** A view that shows an anchored adaptive banner. */
+export type BannerSize = 'anchored' | 'inline' | 'banner' | 'largeBanner' | 'mediumRectangle' | 'fullBanner' | 'leaderboard'
+
+/** A view that shows a fixed-size or adaptive banner. */
 @iOS({ language: 'swift', implementation: { className: 'HybridNativeBannerAdView' } })
 @Android({ language: 'kotlin', implementation: { className: 'HybridNativeBannerAdView' } })
 export declare class NativeBannerAdView extends View {
   public constructor()
   /** Loads a banner `width` points wide; `0` uses the window width. Resolves with the banner's size. */
-  load(adUnitId: string, width: number): Promise<BannerAdSize>
+  load(adUnitId: string, width: number, size: BannerSize, maxHeight: number): Promise<BannerAdSize>
 }

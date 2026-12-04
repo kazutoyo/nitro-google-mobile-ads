@@ -38,7 +38,7 @@ Add the `SKAdNetworkItems` list from [Google's iOS guide](https://developers.goo
 
 ## Usage
 
-Initialize the SDK once before you load ads.
+For production ads, follow the [user consent guide](https://kazutoyo.github.io/nitro-google-mobile-ads/privacy/) and check UMP’s `canRequestAds` before initializing the SDK or requesting ads. To try the SDK with test ads, initialize it once before loading ads.
 
 ```tsx
 import { MobileAds } from 'nitro-google-mobile-ads'
@@ -47,102 +47,26 @@ MobileAds.setTestDeviceIds(['YOUR_DEVICE_ID'])
 await MobileAds.initialize()
 ```
 
-### Banner
+## Request configuration
 
-`BannerAd` loads an anchored adaptive banner. It is as wide as the window unless you pass `width`. It takes no space until an ad loads, then sizes itself to the ad.
-
-```tsx
-import { BannerAd } from 'nitro-google-mobile-ads'
-
-<BannerAd
-  adUnitId="ca-app-pub-3940256099942544/2435281174"
-  onAdLoaded={(size) => console.log(size.width, size.height)}
-  onAdFailedToLoad={(error) => console.warn(error.message)}
-/>
-```
-
-It accepts the standard view props, such as `layout` and `style`. Changing `adUnitId` or `width` loads a new ad.
-
-### Interstitial
-
-An ad shows once. Create a new `InterstitialAd` for the next impression.
+Use `MobileAds.setRequestConfiguration()` before loading ads to set test devices, a maximum ad content rating, or an appropriate age-treatment flag. It updates only the fields you supply. `setTestDeviceIds()` updates just the test device list.
 
 ```ts
-import { InterstitialAd } from 'nitro-google-mobile-ads'
-
-const ad = new InterstitialAd('ca-app-pub-3940256099942544/4411468910')
-await ad.load()
-// later
-await ad.show() // resolves when the user closes the ad
+MobileAds.setRequestConfiguration({ maxAdContentRating: 'PG' })
 ```
 
-### Rewarded
+After initialization, `MobileAds.getAdapterInitializationStatuses()` returns readiness, latency in milliseconds, and the SDK description for each reported adapter. This list depends on the app’s AdMob configuration.
 
-`show()` resolves with the reward, or `undefined` if the user closed the ad before earning it.
+## Ad formats
 
-```ts
-import { RewardedAd } from 'nitro-google-mobile-ads'
-
-const ad = new RewardedAd('ca-app-pub-3940256099942544/1712485313')
-await ad.load()
-const reward = await ad.show()
-if (reward) grant(reward.type, reward.amount)
-```
-
-`load()` and `show()` reject with the SDK's error message. `show()` throws if the ad has not loaded; check `ad.isLoaded`.
-
-### App open
-
-Load `AppOpenAd` ahead of time and check `isLoaded` when your loading screen
-or foreground transition is ready to present the ad. A loaded ad expires after four hours.
-
-```ts
-import { AppOpenAd } from 'nitro-google-mobile-ads'
-
-const ad = new AppOpenAd(appOpenAdUnitId)
-await ad.load()
-// In the app's startup or foreground handler:
-if (ad.isLoaded) await ad.show()
-```
-
-### Rewarded interstitial
-
-`RewardedInterstitialAd` has the same load, show and reward API as `RewardedAd`.
-Explain the reward and offer a way to skip before calling `show()`.
-
-### Native
-
-`NativeAd` renders a template with headline, body, media, call to action, ad
-attribution and SDK-managed AdChoices. The layout takes up space after an ad
-loads. Use `adLabel` for localized ad attribution.
-
-```tsx
-import { NativeAd } from 'nitro-google-mobile-ads'
-
-<NativeAd adUnitId={nativeAdUnitId} onAdFailedToLoad={console.warn} />
-```
-
-### Picture-in-picture and squeezeback
-
-`PictureInPictureAd` and `SqueezebackAd` wrap Google's public beta
-formats. Call `load()`, retain the instance while the ad is visible, then
-call `show()`. The `show()` promise resolves when the ad is dismissed.
-Call `hide()` to close it programmatically.
-
-## Test ad units
-
-| Format | iOS | Android |
-|---|---|---|
-| Banner | `ca-app-pub-3940256099942544/2435281174` | `ca-app-pub-3940256099942544/9214589741` |
-| Interstitial | `ca-app-pub-3940256099942544/4411468910` | `ca-app-pub-3940256099942544/1033173712` |
-| Rewarded | `ca-app-pub-3940256099942544/1712485313` | `ca-app-pub-3940256099942544/5224354917` |
-| App open | `ca-app-pub-3940256099942544/5575463023` | `ca-app-pub-3940256099942544/9257395921` |
-| Rewarded interstitial | `ca-app-pub-3940256099942544/6978759866` | `ca-app-pub-3940256099942544/5354046379` |
-| Native | `ca-app-pub-3940256099942544/3986624511` | `ca-app-pub-3940256099942544/2247696110` |
-| Picture-in-picture | `ca-app-pub-3940256099942544/8810945611` | `ca-app-pub-3940256099942544/9657123429` |
-| Squeezeback | `ca-app-pub-3940256099942544/2087358192` | `ca-app-pub-3940256099942544/9983381271` |
-
-On Android, AdMob answers every request with HTTP 403 when the application ID starts with `com.example`, so change it before testing.
+- [Banner](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/banner/)
+- [Interstitial](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/interstitial/)
+- [Rewarded](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/rewarded/)
+- [Rewarded interstitial](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/rewarded-interstitial/)
+- [App open](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/app-open/)
+- [Native](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/native/)
+- [Picture-in-picture](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/picture-in-picture/)
+- [Squeezeback](https://kazutoyo.github.io/nitro-google-mobile-ads/formats/squeezeback/)
 
 ## Mediation
 

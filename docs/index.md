@@ -8,7 +8,9 @@ sidebar:
 
 Use Google Mobile Ads in a [NitroUI](https://nitro-ui.com) app on iOS or Android.
 
-- [Get started](/getting-started) to install the library, configure an AdMob app ID, and display your first test ad. The guide covers banner, interstitial, rewarded, rewarded interstitial, app open, native, picture-in-picture, and squeezeback ads.
+- [Get started](/getting-started) to install the library, configure an AdMob app ID, and display your first test ad.
+- [Gather user consent](/privacy) before requesting ads.
+- [Browse ad formats](/formats) for usage examples and test ad units.
 - [Set up mediation](/mediation) to install any of the 18 optional adapter packages and check your integration in Ad Inspector.
 - [Read the changelog](https://github.com/kazutoyo/nitro-google-mobile-ads/blob/main/packages/nitro-google-mobile-ads/CHANGELOG.md) for SDK versions and library changes.
 

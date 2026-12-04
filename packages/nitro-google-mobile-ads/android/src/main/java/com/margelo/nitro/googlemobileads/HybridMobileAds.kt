@@ -2,7 +2,11 @@ package com.margelo.nitro.googlemobileads
 
 import android.content.pm.PackageManager
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
-import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration as SdkConfiguration
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration.MaxAdContentRating as SdkRating
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration.TagForChildDirectedTreatment
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration.TagForUnderAgeOfConsent
+import com.google.android.libraries.ads.mobile.sdk.initialization.AdapterStatus
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.resolve
@@ -10,6 +14,8 @@ import com.margelo.nitro.renderer.AndroidHost
 
 class HybridMobileAds : HybridMobileAdsSpec() {
   companion object : HybridMobileAdsSpec.Companion {
+    private var pendingConfiguration: SdkConfiguration? = null
+
     override fun initialize(): Promise<Unit> {
       val promise = Promise<Unit>()
       val context = AndroidHost.activity.applicationContext
@@ -24,7 +30,16 @@ class HybridMobileAds : HybridMobileAdsSpec() {
       }
       // initialize() does disk work, so it runs off the main thread.
       Thread {
-        MobileAds.initialize(context, InitializationConfig.Builder(appId).build()) { promise.resolve() }
+        try {
+          val config = InitializationConfig.Builder(appId)
+          synchronized(this) { pendingConfiguration }?.let(config::setRequestConfiguration)
+          MobileAds.initialize(context, config.build()) {
+            synchronized(this) { applyPendingConfiguration() }
+            promise.resolve()
+          }
+        } catch (error: Exception) {
+          promise.reject(error)
+        }
       }.start()
       return promise
     }
@@ -40,7 +55,60 @@ class HybridMobileAds : HybridMobileAdsSpec() {
     }
 
     override fun setTestDeviceIds(ids: Array<String>) {
-      MobileAds.setRequestConfiguration(RequestConfiguration.Builder().setTestDeviceIds(ids.toList()).build())
+      setRequestConfiguration(RequestConfiguration(ids, null, null, null))
+    }
+
+    @Synchronized
+    override fun setRequestConfiguration(configuration: RequestConfiguration) {
+      val current = pendingConfiguration ?: if (MobileAds.isInitialized) {
+        MobileAds.getRequestConfiguration()
+      } else {
+        SdkConfiguration.Builder().build()
+      }
+      val rating = when (configuration.maxAdContentRating) {
+        MaxAdContentRating.G -> SdkRating.MAX_AD_CONTENT_RATING_G
+        MaxAdContentRating.PG -> SdkRating.MAX_AD_CONTENT_RATING_PG
+        MaxAdContentRating.T -> SdkRating.MAX_AD_CONTENT_RATING_T
+        MaxAdContentRating.MA -> SdkRating.MAX_AD_CONTENT_RATING_MA
+        null -> current.maxAdContentRating
+      }
+      val childDirected = when (configuration.tagForChildDirectedTreatment) {
+        true -> TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE
+        false -> TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE
+        null -> current.tagForChildDirectedTreatment
+      }
+      val underAge = when (configuration.tagForUnderAgeOfConsent) {
+        true -> TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE
+        false -> TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE
+        null -> current.tagForUnderAgeOfConsent
+      }
+      pendingConfiguration = SdkConfiguration.Builder()
+        .setTestDeviceIds(configuration.testDeviceIds?.toList() ?: current.testDeviceIds)
+        .setMaxAdContentRating(rating)
+        .setTagForChildDirectedTreatment(childDirected)
+        .setTagForUnderAgeOfConsent(underAge)
+        .setPublisherPrivacyPersonalizationState(current.publisherPrivacyPersonalizationState)
+        .setAgeRestrictedTreatment(current.ageRestrictedTreatment)
+        .setCoarseLocationCollectionEnabled(current.isCoarseLocationCollectionEnabled)
+        .build()
+      if (MobileAds.isInitialized) applyPendingConfiguration()
+    }
+
+    private fun applyPendingConfiguration() {
+      pendingConfiguration?.let(MobileAds::setRequestConfiguration)
+      pendingConfiguration = null
+    }
+
+    override fun getAdapterInitializationStatuses(): Array<AdapterInitializationStatus> {
+      if (!MobileAds.isInitialized) return emptyArray()
+      return MobileAds.getInitializationStatus().adapterStatusMap.map { (name, status) ->
+        AdapterInitializationStatus(
+          name,
+          status.initializationState == AdapterStatus.InitializationState.COMPLETE,
+          status.description,
+          status.latency.toDouble()
+        )
+      }.toTypedArray()
     }
   }
 }

@@ -11,6 +11,28 @@ export default defineConfig({
       'packages/nitro-google-mobile-ads/{README,MEDIATION}.md',
     ],
   },
+  navigation: {
+    sidebar: [
+      '/',
+      '/getting-started',
+      '/privacy',
+      {
+        label: 'Ad formats',
+        root: '/formats',
+        items: [
+          '/formats/banner',
+          '/formats/interstitial',
+          '/formats/rewarded',
+          '/formats/rewarded-interstitial',
+          '/formats/app-open',
+          '/formats/native',
+          '/formats/picture-in-picture',
+          '/formats/squeezeback',
+        ],
+      },
+      '/mediation',
+    ],
+  },
   deployment: {
     site: 'https://kazutoyo.github.io',
     base: '/nitro-google-mobile-ads',

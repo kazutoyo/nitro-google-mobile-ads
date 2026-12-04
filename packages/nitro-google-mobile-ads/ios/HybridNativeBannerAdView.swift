@@ -12,10 +12,22 @@ final class HybridNativeBannerAdView: HybridNativeBannerAdViewSpec {
   var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
   private let delegate = BannerDelegate()
 
-  func load(adUnitId: String, width: Double) throws -> any Promise<BannerAdSize> {
+  func load(adUnitId: String, width: Double, size: BannerSize, maxHeight: Double) throws -> any Promise<BannerAdSize> {
     let promise = Promise___NitroGoogleMobileAds__BannerAdSize.pending()
     let windowWidth = view.window?.bounds.width ?? UIApplication.shared.topViewController?.view.bounds.width ?? 0
-    view.adSize = currentOrientationAnchoredAdaptiveBanner(width: width > 0 ? width : windowWidth)
+    let adWidth = width > 0 ? width : windowWidth
+    switch size {
+    case .anchored: view.adSize = currentOrientationAnchoredAdaptiveBanner(width: adWidth)
+    case .inline:
+      view.adSize = maxHeight >= 32
+        ? inlineAdaptiveBanner(width: adWidth, maxHeight: maxHeight)
+        : currentOrientationInlineAdaptiveBanner(width: adWidth)
+    case .banner: view.adSize = AdSizeBanner
+    case .largebanner: view.adSize = AdSizeLargeBanner
+    case .mediumrectangle: view.adSize = AdSizeMediumRectangle
+    case .fullbanner: view.adSize = AdSizeFullBanner
+    case .leaderboard: view.adSize = AdSizeLeaderboard
+    }
     view.adUnitID = adUnitId
     view.rootViewController = UIApplication.shared.topViewController
     view.delegate = delegate
@@ -24,8 +36,8 @@ final class HybridNativeBannerAdView: HybridNativeBannerAdViewSpec {
       if let error {
         promise.reject(error: error)
       } else {
-        let size = self.view.adSize.size
-        promise.resolve(result: BannerAdSize(width: size.width, height: size.height))
+        let dimensions = size == .inline ? self.view.intrinsicContentSize : self.view.adSize.size
+        promise.resolve(result: BannerAdSize(width: dimensions.width, height: dimensions.height))
       }
     }
     view.load(Request())

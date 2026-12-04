@@ -36,12 +36,21 @@ private constructor(
     nativeState.bind(this)
   }
 
-  override fun load(adUnitId: String, width: Double): Promise<BannerAdSize> {
+  override fun load(adUnitId: String, width: Double, size: BannerSize, maxHeight: Double): Promise<BannerAdSize> {
     val promise = Promise<BannerAdSize>()
     val activity = AndroidHost.activity
     val metrics = activity.resources.displayMetrics
     val widthDp = if (width > 0) width.toInt() else (metrics.widthPixels / metrics.density).toInt()
-    val adSize = AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, widthDp)
+    val adSize = when (size) {
+      BannerSize.ANCHORED -> AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, widthDp)
+      BannerSize.INLINE -> if (maxHeight >= 32) AdSize.getInlineAdaptiveBannerAdSize(widthDp, maxHeight.toInt())
+        else AdSize.getCurrentOrientationInlineAdaptiveBannerAdSize(activity, widthDp)
+      BannerSize.BANNER -> AdSize.BANNER
+      BannerSize.LARGEBANNER -> AdSize.LARGE_BANNER
+      BannerSize.MEDIUMRECTANGLE -> AdSize.MEDIUM_RECTANGLE
+      BannerSize.FULLBANNER -> AdSize.FULL_BANNER
+      BannerSize.LEADERBOARD -> AdSize.LEADERBOARD
+    }
     adView?.destroy()
     container.removeAllViews()
     val view = AdView(activity)
@@ -49,7 +58,8 @@ private constructor(
     container.addView(view)
     view.loadAd(BannerAdRequest.Builder(adUnitId, adSize).build(), object : AdLoadCallback<BannerAd> {
       override fun onAdLoaded(ad: BannerAd) = onMain {
-        promise.resolve(BannerAdSize(adSize.width.toDouble(), adSize.height.toDouble()))
+        val dimensions = ad.getAdSize()
+        promise.resolve(BannerAdSize(dimensions.width.toDouble(), dimensions.height.toDouble()))
       }
 
       override fun onAdFailedToLoad(adError: LoadAdError) = onMain {

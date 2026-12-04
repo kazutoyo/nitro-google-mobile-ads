@@ -1,6 +1,6 @@
 import { registerView, viewPropsSetters, type SharedViewProps } from 'nitro-ui-renderer'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { NativeBannerAdView, type BannerAdSize } from './specs/NativeBannerAdView.nitro'
+import { NativeBannerAdView, type BannerAdSize, type BannerSize } from './specs/NativeBannerAdView.nitro'
 
 declare module 'nitro-ui-renderer' {
   interface ViewDefinitionMap {
@@ -13,15 +13,25 @@ const BannerAdHost = registerView('BannerAdView', () => new NativeBannerAdView()
 /** Props for a {@link BannerAd}. */
 export interface BannerAdProps extends Omit<SharedViewProps, 'children'> {
   adUnitId: string
-  /** The banner width in points. Defaults to the window width. */
+  /** Fixed or adaptive banner size. Defaults to anchored adaptive. */
+  size?: BannerSize
+  /** Max height in points for inline adaptive banners. Defaults to the device height. */
+  maxHeight?: number
+  /** The adaptive banner width in points. Defaults to the window width. */
   width?: number
   onAdLoaded?: (size: BannerAdSize) => void
   onAdFailedToLoad?: (error: Error) => void
 }
 
-/** An anchored adaptive banner. It takes no space until an ad loads. Changing `adUnitId` or `width` loads a new ad. */
+/** A banner that takes up space after an ad loads. */
 export function BannerAd(props: BannerAdProps) {
-  const { adUnitId, width = 0, onAdLoaded, onAdFailedToLoad, layout, ...viewProps } = props
+  const { adUnitId, width, size: bannerSize, maxHeight } = props
+  const requestKey = JSON.stringify([adUnitId, width, bannerSize, maxHeight])
+  return <BannerRequest key={requestKey} {...props} />
+}
+
+function BannerRequest(props: BannerAdProps) {
+  const { adUnitId, width = 0, size: bannerSize = 'anchored', maxHeight = 0, onAdLoaded, onAdFailedToLoad, layout, ...viewProps } = props
   const ref = useRef<NativeBannerAdView>(null)
   const [size, setSize] = useState<BannerAdSize>()
   const callbacks = useRef({ onAdLoaded, onAdFailedToLoad })
@@ -34,7 +44,7 @@ export function BannerAd(props: BannerAdProps) {
     const view = ref.current
     if (view === null) return
     let active = true
-    view.load(adUnitId, width).then(
+    view.load(adUnitId, width, bannerSize, maxHeight).then(
       (loaded) => {
         if (!active) return
         setSize(loaded)
@@ -47,7 +57,7 @@ export function BannerAd(props: BannerAdProps) {
     return () => {
       active = false
     }
-  }, [adUnitId, width])
+  }, [adUnitId, width, bannerSize, maxHeight])
 
   return (
     <BannerAdHost

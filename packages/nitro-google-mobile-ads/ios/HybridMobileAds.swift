@@ -20,4 +20,29 @@ final class HybridMobileAds: HybridMobileAdsSpec {
   static func setTestDeviceIds(ids: [String]) throws {
     MobileAds.shared.requestConfiguration.testDeviceIdentifiers = ids
   }
+
+  static func setRequestConfiguration(configuration: RequestConfiguration) throws {
+    let current = MobileAds.shared.requestConfiguration
+    if let ids = configuration.testDeviceIds { current.testDeviceIdentifiers = ids }
+    if let childDirected = configuration.tagForChildDirectedTreatment {
+      current.tagForChildDirectedTreatment = NSNumber(value: childDirected)
+    }
+    if let underAge = configuration.tagForUnderAgeOfConsent {
+      current.tagForUnderAgeOfConsent = NSNumber(value: underAge)
+    }
+    if let rating = configuration.maxAdContentRating {
+      current.maxAdContentRating = GADMaxAdContentRating(rawValue: rating.stringValue)
+    }
+  }
+
+  static func getAdapterInitializationStatuses() throws -> [AdapterInitializationStatus] {
+    MobileAds.shared.initializationStatus.adapterStatusesByClassName.map { name, status in
+      AdapterInitializationStatus(
+        adapterClassName: name,
+        isReady: status.state == .ready,
+        description: status.description,
+        latency: status.latency * 1000
+      )
+    }
+  }
 }

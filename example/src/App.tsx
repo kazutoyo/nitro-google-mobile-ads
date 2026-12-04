@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Platform } from 'nitro-ui-core'
 import { AppOpenAd, BannerAd, InterstitialAd, MobileAds, NativeAd, PictureInPictureAd, RewardedAd, RewardedInterstitialAd, SqueezebackAd, type EarnedReward } from 'nitro-google-mobile-ads'
+import { PrivacyDemo } from './PrivacyDemo'
 import { adapterVersions } from './adapterVersions'
 import { TapGestureRecognizer, Text, View } from 'nitro-ui-renderer'
 
@@ -52,12 +53,15 @@ export function App() {
   const [status, setStatus] = useState('Initializing…')
   const [rewardOffer, setRewardOffer] = useState(false)
   const [overlayTests, setOverlayTests] = useState(false)
+  const [privacyDemo, setPrivacyDemo] = useState(false)
+  const [sdkAdapterCount, setSdkAdapterCount] = useState<number>()
   const overlay = useRef<PictureInPictureAd | SqueezebackAd>(null)
   const busy = useRef(false)
 
   useEffect(() => {
     MobileAds.initialize().then(() => {
       setAdapters(adapterVersions())
+      setSdkAdapterCount(MobileAds.getAdapterInitializationStatuses().filter(adapter => adapter.isReady).length)
       setReady(true)
       setStatus('Ready')
     }, (e: Error) => setStatus(`Init failed: ${e.message}`))
@@ -108,6 +112,14 @@ export function App() {
     }
   }
 
+  if (privacyDemo) {
+    return (
+      <View layout={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <PrivacyDemo Button={Button} onBack={() => setPrivacyDemo(false)} />
+      </View>
+    )
+  }
+
   return (
     <View layout={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text>{status}</Text>
@@ -118,6 +130,8 @@ export function App() {
         <>
           {overlayTests ? (
             <>
+              {sdkAdapterCount !== undefined && <Text>{`SDK adapters ready: ${sdkAdapterCount}`}</Text>}
+              <Button title="Privacy and consent" onPress={() => setPrivacyDemo(true)} />
               <Button title="Open Ad Inspector" onPress={() => void openAdInspector()} />
               <Button title="Show picture-in-picture" onPress={() => void showOverlay(new PictureInPictureAd(testUnit('pictureInPicture')), 'Picture-in-picture')} />
               <Button title="Show squeezeback" onPress={() => void showOverlay(new SqueezebackAd(testUnit('squeezeback')), 'Squeezeback')} />
@@ -135,11 +149,11 @@ export function App() {
             </>
           ) : (
             <>
+              <Button title="Ad Inspector and overlay tests" onPress={() => setOverlayTests(true)} />
               <Button title="Show interstitial" onPress={() => void show(new InterstitialAd(testUnit('interstitial')), 'Interstitial')} />
               <Button title="Show rewarded" onPress={() => void show(new RewardedAd(testUnit('rewarded')), 'Rewarded', true)} />
               <Button title="Show app open" onPress={() => void show(new AppOpenAd(testUnit('appOpen')), 'App open')} />
               <Button title="Show rewarded interstitial" onPress={() => setRewardOffer(true)} />
-              <Button title="Ad Inspector and overlay tests" onPress={() => setOverlayTests(true)} />
             </>
           )}
           {!overlayTests && <NativeAd
@@ -148,11 +162,11 @@ export function App() {
             onAdLoaded={() => setStatus('Native ad loaded')}
             onAdFailedToLoad={(error) => setStatus(`Native ad failed: ${error.message}`)}
           />}
-          <BannerAd
+          {!overlayTests && <BannerAd
             adUnitId={testUnit('banner')}
             layout={{ position: 'absolute', bottom: 40 }}
             onAdFailedToLoad={(error) => setStatus(`Banner failed: ${error.message}`)}
-          />
+          />}
         </>
       )}
     </View>
