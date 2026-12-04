@@ -19,6 +19,40 @@ cd example && bun run start
 
 Edit specs in `packages/*/src/**/*.nitro.ts`. `nitro-ui prepare` regenerates the bindings, and `prepack` generates them for publishing, so `nitrogen/generated` is not committed.
 
+## Mobile E2E
+
+Install dependencies with `bun install`, then build the example for the target
+device. Use a Debug build so it can load the bundle from the NitroUI dev server.
+
+```sh
+# iOS
+(cd example && bun run ios --build-only)
+# Android (use the ABI of your leased emulator)
+(cd example && bun run android --build-only --abi arm64-v8a)
+```
+
+From the repository root, lease a device with simlock. Keep the lease running
+and use the returned `device.address` as `E2E_DEVICE`. For Android, also export
+the lease's environment and set `E2E_PLATFORM=android`.
+
+```sh
+E2E_DEVICE=<device-address> bun run test:e2e tests/example.e2e.ts
+```
+
+The runner installs the build and starts the NitroUI dev server on port 8090.
+Set `E2E_APP_PATH` for a build in a different location or `E2E_PORT` if that port
+is in use.
+
+The startup test checks SDK initialization and all 18 linked adapter versions.
+The iOS interstitial test uses Google's demo ad unit and a ChatGPT agent step.
+Sign in once, then run the whole suite. Set `E2E_MODEL` to use another model
+available on your ChatGPT plan.
+
+```sh
+bunx e2e login openai
+E2E_DEVICE=<device-address> bun run test:e2e
+```
+
 ## Versions
 
 Each package follows its own semver, recorded with [changesets](https://github.com/changesets/changesets). Run `bun run changeset` in a PR that changes a package.
