@@ -12,7 +12,7 @@ In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/ma
 
 | Reward prompt | Full-screen test ad |
 | --- | --- |
-| ![iOS Example reward prompt with Watch ad and Skip buttons](./images/rewarded-interstitial-prompt.webp) | ![Google rewarded interstitial test ad after watching it on iOS](./images/rewarded-interstitial.webp) |
+| <img src="./images/rewarded-interstitial-prompt.webp" alt="iOS Example reward prompt with Watch ad and Skip buttons" width="240" height="522" loading="lazy" decoding="async" /> | <img src="./images/rewarded-interstitial.webp" alt="Google rewarded interstitial test ad after watching it on iOS" width="240" height="522" loading="lazy" decoding="async" /> |
 
 ## Test ad units
 

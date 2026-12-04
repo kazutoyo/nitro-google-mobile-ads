@@ -18,7 +18,7 @@ await ad.show() // resolves when the user closes the ad
 
 In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), tap **Show interstitial**. The test ad covers the app until you close it.
 
-![Google interstitial test ad filling the iOS Example screen](./images/interstitial.webp)
+<img src="./images/interstitial.webp" alt="Google interstitial test ad filling the iOS Example screen" width="440" height="957" loading="lazy" decoding="async" />
 
 ## Test ad units
 

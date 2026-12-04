@@ -20,7 +20,7 @@ if (reward) grant(reward.type, reward.amount)
 
 In the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example), tap **Show rewarded**. Watch the test ad until the reward confirmation appears, then close it to see the earned reward in the app.
 
-![Google rewarded test ad showing the reward confirmation on iOS](./images/rewarded-earned.webp)
+<img src="./images/rewarded-earned.webp" alt="Google rewarded test ad showing the reward confirmation on iOS" width="440" height="957" loading="lazy" decoding="async" />
 
 ## Test ad units
 

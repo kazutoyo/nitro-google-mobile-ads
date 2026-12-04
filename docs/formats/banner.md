@@ -21,7 +21,7 @@ It accepts the standard view props, such as `layout` and `style`. Changing `adUn
 
 Open the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example) and wait for the ad to load. The anchored adaptive banner appears along the bottom edge.
 
-![iOS Example with the AdMob adaptive banner anchored at the bottom of the screen](./images/banner-native.webp)
+<img src="./images/banner-native.webp" alt="iOS Example with the AdMob adaptive banner anchored at the bottom of the screen" width="440" height="957" loading="lazy" decoding="async" />
 
 ## Test ad units
 

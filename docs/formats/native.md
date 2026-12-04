@@ -17,7 +17,7 @@ import { NativeAd } from 'nitro-google-mobile-ads'
 
 Open the [Example app](https://github.com/kazutoyo/nitro-google-mobile-ads/tree/main/example) and wait for **Native ad loaded**. The native ad appears below the format buttons, above the anchored banner.
 
-![iOS Example with the native test ad below the format buttons](./images/banner-native.webp)
+<img src="./images/banner-native.webp" alt="iOS Example with the native test ad below the format buttons" width="440" height="957" loading="lazy" decoding="async" />
 
 ## Test ad units
 
