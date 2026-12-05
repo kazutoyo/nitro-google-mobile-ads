@@ -107,6 +107,6 @@ registered test device. The included Google demo credentials are for format test
 
 1. Run `bun install --frozen-lockfile`, then `bun run changeset status` to review the version plan. On a version branch, run `bun run version`, refresh the workspace lockfile with `bun install --lockfile-only --ignore-scripts`, and open a version PR. Merge it after CI passes.
 2. For a package name's first release, check out that version on `main`, sign in to npm as a maintainer, and run `bun run release` locally with npm 11.5.1 or later. Push the version tags with `git push --tags`. Changesets skips versions already on npm, so rerun the command if part of the first release succeeds.
-3. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each published package with `kazutoyo/nitro-google-mobile-ads` and `release.yml`. For subsequent releases, run **Release** from Actions after the version PR is merged and CI is green.
+3. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each published package with `kazutoyo/nitro-google-mobile-ads`, `release.yml` and the `publish` environment, and allow `npm publish`. Create the `publish` environment in the repository settings. For subsequent releases, run **Release** from Actions after the version PR is merged and CI is green.
 
 For automated SDK updates, install the Renovate app and allow auto-merge on the repository.
