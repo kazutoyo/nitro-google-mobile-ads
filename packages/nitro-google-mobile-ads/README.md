@@ -9,6 +9,15 @@ Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com) apps: anchored ada
 
 iOS uses the Google Mobile Ads SDK 13.13 or later in the 13.x series through Swift Package Manager. Android uses the [Next-Gen GMA SDK](https://developers.google.com/admob/android/next-gen).
 
+> This is a community project. It is not affiliated with, endorsed by, or sponsored by Google. Google Mobile Ads and AdMob are trademarks of Google LLC.
+
+## Requirements
+
+- NitroUI 0.3.0 or later (`nitro-ui-renderer`)
+- `nitro-core` 1.0.0-alpha.nightly.137 or later
+
+NitroUI and `nitro-core` are pre-release, so this package is too. Expect breaking changes in minor versions until 1.0.
+
 ## Install
 
 ```sh

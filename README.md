@@ -2,12 +2,22 @@
 
 Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com).
 
+> [!NOTE]
+> This is a community project. It is not affiliated with, endorsed by, or sponsored by Google. Google Mobile Ads and AdMob are trademarks of Google LLC.
+
 [Documentation](https://kazutoyo.github.io/nitro-google-mobile-ads/)
 
 | Package | Contents |
 |---|---|
 | [`nitro-google-mobile-ads`](packages/nitro-google-mobile-ads) | Banner, interstitial, rewarded, rewarded interstitial, app open, native, picture-in-picture and squeezeback ads |
 | [18 optional mediation packages](packages/nitro-google-mobile-ads/MEDIATION.md) | One independently versioned package per ad network |
+
+## Requirements
+
+- NitroUI 0.3.0 or later (`nitro-ui-renderer`)
+- `nitro-core` 1.0.0-alpha.nightly.137 or later
+
+NitroUI and `nitro-core` are pre-release, so this package is too. Expect breaking changes in minor versions until 1.0.
 
 [`example/`](example) is a NitroUI app that uses every package. CI builds a fresh copy from npm tarballs for iOS and Android.
 
